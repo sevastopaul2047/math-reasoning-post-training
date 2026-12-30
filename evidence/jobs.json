@@ -1,0 +1,63 @@
+{
+  "6b34e39362d8b2d468cf1a87": {
+    "worker": "original",
+    "commit": "38a74770b18b6b87056e65a71c3eb0b913c55141",
+    "flavor": "a100-large",
+    "stage": "COMPLETED",
+    "running_s": 2537,
+    "total_s": 2545,
+    "warnings": [
+      "`generation_config` default values have been modified to match model-specific defaults: {'do_sample': True, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8, 'repetition_penalty': 1.1, 'bos_token_id': 151643}. If this is not desired, please set these values explicitly.",
+      "`generation_config` default values have been modified to match model-specific defaults: {'top_p': 0.8, 'repetition_penalty': 1.1}. If this is not desired, please set these values explicitly.",
+      "`generation_config` default values have been modified to match model-specific defaults: {'do_sample': True, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8, 'repetition_penalty': 1.1}. If this is not desired, please set these values explicitly."
+    ]
+  },
+  "6b34ef84d7c8c7969f52d565": {
+    "worker": "results-greedy",
+    "commit": "7944903711aeb44cb382af1c5626ffcaa1e5bdb4",
+    "flavor": "a100-large",
+    "stage": "ERROR",
+    "running_s": 33,
+    "total_s": 40
+  },
+  "6b34ef8462d8b2d468cf295e": {
+    "worker": "continued-sft",
+    "commit": "7944903711aeb44cb382af1c5626ffcaa1e5bdb4",
+    "flavor": "a100-large",
+    "stage": "ERROR",
+    "running_s": 33,
+    "total_s": 40
+  },
+  "6b34ef84d7c8c7969f52d563": {
+    "worker": "scale-1.5b",
+    "commit": "7944903711aeb44cb382af1c5626ffcaa1e5bdb4",
+    "flavor": "a100-large",
+    "stage": "ERROR",
+    "running_s": 32,
+    "total_s": 39
+  },
+  "6b34f7c862d8b2d468cf35ca": {
+    "worker": "results-greedy",
+    "commit": "7a8a3159794cbdb5301dd4bb1dfff0237f54d02d",
+    "flavor": "a100-large",
+    "stage": "COMPLETED",
+    "running_s": 481,
+    "total_s": 591
+  },
+  "6b34f7c862d8b2d468cf35c8": {
+    "worker": "continued-sft",
+    "commit": "7a8a3159794cbdb5301dd4bb1dfff0237f54d02d",
+    "flavor": "a100-large",
+    "stage": "COMPLETED",
+    "running_s": 2208,
+    "total_s": 2299
+  },
+  "6b34f7c862d8b2d468cf35c6": {
+    "worker": "scale-1.5b",
+    "commit": "7a8a3159794cbdb5301dd4bb1dfff0237f54d02d",
+    "flavor": "a100-large",
+    "stage": "COMPLETED",
+    "running_s": 3130,
+    "total_s": 3160
+  }
+}

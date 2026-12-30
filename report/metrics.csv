@@ -1,0 +1,9 @@
+state,n,complete,valid_rate,mean_tokens,truncation_rate,strict_accuracy,correct,incorrect,relaxed_accuracy,relaxed_correct,relaxed_incorrect,supplementary_accuracy,supplementary_correct,supplementary_incorrect,valid,truncated,invalid_truncated,missing_marker,multiple_markers,correct_truncated
+greedy/base,500,True,0.096,115.8,0.16,0.006,3,497,0.006,3,497,0.04,20,480,48,80,80,90,193,0
+greedy/sft,500,True,0.966,123.346,0.036,0.34,170,330,0.34,170,330,0.34,170,330,483,18,17,17,0,0
+greedy/grpo,500,True,0.92,135.688,0.076,0.372,186,314,0.372,186,314,0.372,186,314,460,38,38,38,0,0
+control/step200,500,True,0.984,125.356,0.02,0.356,178,322,0.356,178,322,0.356,178,322,492,10,8,8,0,0
+control/time,500,True,0.986,119.4,0.008,0.324,162,338,0.324,162,338,0.324,162,338,493,4,4,4,1,0
+scale/base,500,True,0.454,185.978,0.068,0.318,159,341,0.324,162,338,0.366,183,317,227,34,33,267,1,0
+scale/sft,500,True,0.984,122.784,0.018,0.524,262,238,0.524,262,238,0.524,262,238,492,9,8,8,0,0
+scale/grpo,500,True,0.932,145.084,0.066,0.528,264,236,0.528,264,236,0.528,264,236,466,33,33,33,0,0

@@ -1,0 +1,4 @@
+stage,identical_responses,n,complete,valid_rate,mean_tokens,truncation_rate,strict_accuracy,correct,incorrect,relaxed_accuracy,relaxed_correct,relaxed_incorrect,valid,truncated,invalid_truncated,missing_marker,multiple_markers,correct_truncated
+base,500,500,True,0.096,115.8,0.16,0.006,3,497,0.006,3,497,48,80,80,90,193,0
+sft,2,500,True,0.992,113.266,0.008,0.286,143,357,0.286,143,357,496,4,4,4,0,0
+grpo,1,500,True,0.98,121.388,0.018,0.324,162,338,0.324,162,338,490,9,9,9,0,0

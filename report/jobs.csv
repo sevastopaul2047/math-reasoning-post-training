@@ -1,0 +1,8 @@
+id,worker,commit,flavor,stage,running_s,total_s
+6b34e39362d8b2d468cf1a87,original,38a74770b18b6b87056e65a71c3eb0b913c55141,a100-large,COMPLETED,2537,2545
+6b34ef84d7c8c7969f52d565,results-greedy,7944903711aeb44cb382af1c5626ffcaa1e5bdb4,a100-large,ERROR,33,40
+6b34ef8462d8b2d468cf295e,continued-sft,7944903711aeb44cb382af1c5626ffcaa1e5bdb4,a100-large,ERROR,33,40
+6b34ef84d7c8c7969f52d563,scale-1.5b,7944903711aeb44cb382af1c5626ffcaa1e5bdb4,a100-large,ERROR,32,39
+6b34f7c862d8b2d468cf35ca,results-greedy,7a8a3159794cbdb5301dd4bb1dfff0237f54d02d,a100-large,COMPLETED,481,591
+6b34f7c862d8b2d468cf35c8,continued-sft,7a8a3159794cbdb5301dd4bb1dfff0237f54d02d,a100-large,COMPLETED,2208,2299
+6b34f7c862d8b2d468cf35c6,scale-1.5b,7a8a3159794cbdb5301dd4bb1dfff0237f54d02d,a100-large,COMPLETED,3130,3160

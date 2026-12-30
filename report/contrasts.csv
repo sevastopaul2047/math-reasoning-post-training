@@ -1,0 +1,8 @@
+metric,before,after,gains,losses,both_correct,both_wrong,lost_to_truncation,delta_pp,low_pp,high_pp
+strict,greedy/base,greedy/sft,169,2,1,328,0,33.4,29.2,37.6
+strict,greedy/sft,greedy/grpo,53,37,133,277,4,3.2,-0.6,6.8
+strict,control/step200,greedy/grpo,64,56,122,258,3,1.6,-2.8,6.0
+strict,control/time,greedy/grpo,71,47,115,267,3,4.8,0.6,9.2
+strict,scale/base,scale/sft,157,54,105,184,2,20.6,15.2,26.0
+strict,scale/sft,scale/grpo,57,55,207,181,2,0.4,-3.6,4.6
+strict,0.5B gain,1.5B gain,,,,,,-2.8,-8.4,3.0

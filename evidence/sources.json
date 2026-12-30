@@ -1,0 +1,318 @@
+{
+  "control/config.json": {
+    "sha256": "97844cb3b01ddca46c08ba4ee5cc5a0f7f6081170e1085df7c233c7eccfd578b",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/config.json"
+  },
+  "control/events.jsonl": {
+    "sha256": "c4194a8915c5314d51f7cdc97a176cfeee7fc95d9277fc31e846b918e175ea17",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/events.jsonl"
+  },
+  "control/extension.json": {
+    "sha256": "52c2a8fe9ddf076e116f75933588e91bbfebf24345a1eaf2a4927478a640e8ad",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/extension.json"
+  },
+  "control/metadata.json": {
+    "sha256": "fc2ec45f4bc7faccca210dc78eeba5585bd9954e0ad2d2ce4b3e1b04de3d229b",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/metadata.json"
+  },
+  "control/paired-local.json": {
+    "sha256": "b8bd183f3611146573befab08cdc7431c775859e7b778f74360b66bee749068a",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/paired-local.json"
+  },
+  "control/paired.json": {
+    "sha256": "3c361cdafa573e07c0f9ede0eea11fff42a8116ddd0ba7dc573f54ce180e1df1",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/paired.json"
+  },
+  "control/pass-1-training.json": {
+    "sha256": "8072d4247282c7ddd7dfe7f07aa6dd9ec792026f544151622e069d3463f7787b",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/pass-1-training.json"
+  },
+  "control/pass-2-training.json": {
+    "sha256": "8a880167db0691922c956aca8830780fb756802d73c8927cc5fc6242e62f9a5d",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/pass-2-training.json"
+  },
+  "control/pass-3-training.json": {
+    "sha256": "15a5959e77274d7bf01e5506d62e27e5f69a5849127a4ebc063baea2b4638434",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/pass-3-training.json"
+  },
+  "control/pass-4-training.json": {
+    "sha256": "493d8a1d39b1f75b1ef510cf2041e0572a33cc6bb81f807e588dd8894ccd8ebe",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/pass-4-training.json"
+  },
+  "control/pass-5-training.json": {
+    "sha256": "c06ccb1be5cf08bfad93892bfe0d6bf4b5a2085801ccae4e66e254a6e549c9e9",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/pass-5-training.json"
+  },
+  "control/pass-6-training.json": {
+    "sha256": "9d43803c644211dbf96e9a6860ada139e2c571e42f0d71ccc73adb43db086c01",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/pass-6-training.json"
+  },
+  "control/pass-7-training.json": {
+    "sha256": "212dd6a708628c336c14d1229d6e2c1c9e150616a96135a1250cf372d6704f1f",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/pass-7-training.json"
+  },
+  "control/pass-8-training.json": {
+    "sha256": "afb0f9a2508f4d9ff9bcaba1c92d7675c63d137dc681ca5637235ef1eeb751dd",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/pass-8-training.json"
+  },
+  "control/pass-9-training.json": {
+    "sha256": "22931dba7679f2d662183f91e4189d2854edb1fc642ce54f37fc690d2bb48e14",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/pass-9-training.json"
+  },
+  "control/ready.json": {
+    "sha256": "5977b7bd6ca209c4551a04673b7859bebf13a397f0c67c911aeb04768c7cd314",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/ready.json"
+  },
+  "control/splits.json": {
+    "sha256": "efc348351007ce4077ab55219a3d6a7c893f3e8c681482dba7612435906cf301",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/splits.json"
+  },
+  "control/step200-training.json": {
+    "sha256": "1058c3397501668f2897e87c751d0c4e55d8c01667ad438ece827b2002f63ee2",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/step200-training.json"
+  },
+  "control/step200.json": {
+    "sha256": "322ee124286d0a0d8f733b199713e550c4765c55d18101b6b4312027c3bbe78d",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/step200.json"
+  },
+  "control/step200.jsonl": {
+    "sha256": "21616796009d4d4c02ef6000a1761aa9dcdabb7fa0cf37620d5497c4489dc712",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/step200.jsonl"
+  },
+  "control/time-training.json": {
+    "sha256": "c02dc4b59b54e8bcf6596c69b38607c9b3be0f2c6caf195d57bf702b224eddca",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/time-training.json"
+  },
+  "control/time.json": {
+    "sha256": "70eac6529799efcd53b0f47afbec852c5c510e112f32cbf30d4fb38eb065b91d",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/time.json"
+  },
+  "control/time.jsonl": {
+    "sha256": "fe2b5aeb94476205660f2304cbe1f929e12e85abe0442af7b7e7e10802816c10",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/181dc5288d7454bb6dda89817e8659b7def64801/results/time.jsonl"
+  },
+  "greedy/base.json": {
+    "sha256": "d65ed640f6c47d4cfe0358888a88a598f49eaa31ec40d577f1f37ecb83162942",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/f8362ba258b0bf37d9b072fa0eb6c1a8c8cbd6a7/results-greedy/base.json"
+  },
+  "greedy/base.jsonl": {
+    "sha256": "45ab96c1e00d18474282fa4a2d029f969e08ded22984860f9e1966fce1687604",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/f8362ba258b0bf37d9b072fa0eb6c1a8c8cbd6a7/results-greedy/base.jsonl"
+  },
+  "greedy/config.json": {
+    "sha256": "97844cb3b01ddca46c08ba4ee5cc5a0f7f6081170e1085df7c233c7eccfd578b",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/f8362ba258b0bf37d9b072fa0eb6c1a8c8cbd6a7/results-greedy/config.json"
+  },
+  "greedy/events.jsonl": {
+    "sha256": "bfeea28a91d7bc599e8ec4bd743650d35feff37a8752355983b570cb07fa468e",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/f8362ba258b0bf37d9b072fa0eb6c1a8c8cbd6a7/results-greedy/events.jsonl"
+  },
+  "greedy/extension.json": {
+    "sha256": "52c2a8fe9ddf076e116f75933588e91bbfebf24345a1eaf2a4927478a640e8ad",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/f8362ba258b0bf37d9b072fa0eb6c1a8c8cbd6a7/results-greedy/extension.json"
+  },
+  "greedy/grpo.json": {
+    "sha256": "c87cbbb15af5b22eae75a1f379eb84b4cace7e0584be44e99bf6bc58fb97b273",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/f8362ba258b0bf37d9b072fa0eb6c1a8c8cbd6a7/results-greedy/grpo.json"
+  },
+  "greedy/grpo.jsonl": {
+    "sha256": "9fcb7e5c6ada90f12b77fae3388ff2d7c71e4e7f33ba03c7819a07ca16780e23",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/f8362ba258b0bf37d9b072fa0eb6c1a8c8cbd6a7/results-greedy/grpo.jsonl"
+  },
+  "greedy/metadata.json": {
+    "sha256": "e31bdb338a6f761cb2b2ca744c40df6c6982af76c931bbb46fd615468ad64ed9",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/f8362ba258b0bf37d9b072fa0eb6c1a8c8cbd6a7/results-greedy/metadata.json"
+  },
+  "greedy/paired-local.json": {
+    "sha256": "1dabb9ede2eef6ccad6708a737ed873dcee7dd19b39a451b9b390d0ff842e85c",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/f8362ba258b0bf37d9b072fa0eb6c1a8c8cbd6a7/results-greedy/paired-local.json"
+  },
+  "greedy/paired.json": {
+    "sha256": "1dabb9ede2eef6ccad6708a737ed873dcee7dd19b39a451b9b390d0ff842e85c",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/f8362ba258b0bf37d9b072fa0eb6c1a8c8cbd6a7/results-greedy/paired.json"
+  },
+  "greedy/ready.json": {
+    "sha256": "5f3f26b1475c93bc214a1c072355cb0185b1970b44e9711d369e9877d5488519",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/f8362ba258b0bf37d9b072fa0eb6c1a8c8cbd6a7/results-greedy/ready.json"
+  },
+  "greedy/sft.json": {
+    "sha256": "d8d64999c5568989ea7a98716728bd32f73da870bf8db311921d1796b585f6b8",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/f8362ba258b0bf37d9b072fa0eb6c1a8c8cbd6a7/results-greedy/sft.json"
+  },
+  "greedy/sft.jsonl": {
+    "sha256": "b31f98b5710c9cdb31152cfa1d5b872aa507b5ab911012fbbf270ae531c70806",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/f8362ba258b0bf37d9b072fa0eb6c1a8c8cbd6a7/results-greedy/sft.jsonl"
+  },
+  "greedy/splits.json": {
+    "sha256": "efc348351007ce4077ab55219a3d6a7c893f3e8c681482dba7612435906cf301",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/f8362ba258b0bf37d9b072fa0eb6c1a8c8cbd6a7/results-greedy/splits.json"
+  },
+  "models/continued/config.json": {
+    "sha256": "bc36be1fa743033b5376797f8efee8f14406f60647c415347e771e7f17e8e638",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/3a25f5a8345b7fccc17e67185ad013233975cd76/config.json"
+  },
+  "models/continued/generation_config.json": {
+    "sha256": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft/resolve/3a25f5a8345b7fccc17e67185ad013233975cd76/generation_config.json"
+  },
+  "models/large-base/config.json": {
+    "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json"
+  },
+  "models/large-base/generation_config.json": {
+    "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/generation_config.json"
+  },
+  "models/large-grpo/config.json": {
+    "sha256": "d159765fd5c5c07a5dd71b3b0d840a65f3b69f8aa9614b4a181d6b4311f3dabc",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/d988d0655bbf935e8b685df517d38db414fdace4/config.json"
+  },
+  "models/large-grpo/generation_config.json": {
+    "sha256": "0095b48e992bceff67bd7cf4074f5e2031f7220457ff771bc3e8bae3d029b191",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/d988d0655bbf935e8b685df517d38db414fdace4/generation_config.json"
+  },
+  "models/large-sft/config.json": {
+    "sha256": "d77f626989d10af81a3293735c1a4d1885ca2f8d72d88cfd05481113187bbc51",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-sft/resolve/93276eaa8c593ef6c14703410febe7fc91d7cd89/config.json"
+  },
+  "models/large-sft/generation_config.json": {
+    "sha256": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-sft/resolve/93276eaa8c593ef6c14703410febe7fc91d7cd89/generation_config.json"
+  },
+  "models/small-base/config.json": {
+    "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/config.json"
+  },
+  "models/small-base/generation_config.json": {
+    "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/generation_config.json"
+  },
+  "models/small-grpo/config.json": {
+    "sha256": "0201265f1368bc566692b5735e51d3fba0cca51afd00b14150e1be4be5c51f00",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/d80e12eabab344a60ab89ae1894d8f88b855495f/config.json"
+  },
+  "models/small-grpo/generation_config.json": {
+    "sha256": "0095b48e992bceff67bd7cf4074f5e2031f7220457ff771bc3e8bae3d029b191",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/d80e12eabab344a60ab89ae1894d8f88b855495f/generation_config.json"
+  },
+  "models/small-sft/config.json": {
+    "sha256": "bc36be1fa743033b5376797f8efee8f14406f60647c415347e771e7f17e8e638",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-sft/resolve/d196df66a3ce5c934a102e03e7542aaa508bfce5/config.json"
+  },
+  "models/small-sft/generation_config.json": {
+    "sha256": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-sft/resolve/d196df66a3ce5c934a102e03e7542aaa508bfce5/generation_config.json"
+  },
+  "original/base.json": {
+    "sha256": "b025b07983dac3ce339729d91288e07ccd1b4b03c0606d688da91904765a2f7a",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/ce2e992622921d8916120bddbdd59469bb87c7d9/results/base.json"
+  },
+  "original/base.jsonl": {
+    "sha256": "14233b979b3a69581d4ba94daffe5796acc1fe5694416ddfb5cd55c62d106382",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/ce2e992622921d8916120bddbdd59469bb87c7d9/results/base.jsonl"
+  },
+  "original/config.json": {
+    "sha256": "97844cb3b01ddca46c08ba4ee5cc5a0f7f6081170e1085df7c233c7eccfd578b",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/ce2e992622921d8916120bddbdd59469bb87c7d9/results/config.json"
+  },
+  "original/events.jsonl": {
+    "sha256": "4aacec35a024c816c92160f4bae3dba473b0c60af755c654171f854e99080ff3",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/ce2e992622921d8916120bddbdd59469bb87c7d9/results/events.jsonl"
+  },
+  "original/grpo.json": {
+    "sha256": "960ab8521ce5f07e6b48e12d19745a5b07af0b683bfc1c67d5120b302234c998",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/ce2e992622921d8916120bddbdd59469bb87c7d9/results/grpo.json"
+  },
+  "original/grpo.jsonl": {
+    "sha256": "60e22787447c365693bf59dc99b181790e0ca8d9a84158d2d6702504df146c3d",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/ce2e992622921d8916120bddbdd59469bb87c7d9/results/grpo.jsonl"
+  },
+  "original/metadata.json": {
+    "sha256": "8210b2c3a39545dd5a2b98eaa5e987ebb616f6e6b8651e073806e61618b2042b",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/ce2e992622921d8916120bddbdd59469bb87c7d9/results/metadata.json"
+  },
+  "original/sft.json": {
+    "sha256": "80c7304f0e7d1e9e86f2e29d511f681f8cfc8897a3d070128c7e70d6b386fbc6",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/ce2e992622921d8916120bddbdd59469bb87c7d9/results/sft.json"
+  },
+  "original/sft.jsonl": {
+    "sha256": "b081ab2720a569cb6f1bed8808b5cd275f8524e37b7cda3d3185485eec4c57f2",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/ce2e992622921d8916120bddbdd59469bb87c7d9/results/sft.jsonl"
+  },
+  "original/splits.json": {
+    "sha256": "efc348351007ce4077ab55219a3d6a7c893f3e8c681482dba7612435906cf301",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/ce2e992622921d8916120bddbdd59469bb87c7d9/results/splits.json"
+  },
+  "original/validation_pilot.json": {
+    "sha256": "038e8c1935f76fcb2680aabcbd52d967f9917514ad9351bbb499f2daeb5ebaf8",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/ce2e992622921d8916120bddbdd59469bb87c7d9/results/validation_pilot.json"
+  },
+  "original/validation_pilot.jsonl": {
+    "sha256": "b9ab3757916d621ea82458f9a49972539710a1d44bc8468cdcba6aa992afd0af",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo/resolve/ce2e992622921d8916120bddbdd59469bb87c7d9/results/validation_pilot.jsonl"
+  },
+  "scale/base.json": {
+    "sha256": "b2c62d1f6bf28395341dcfe52b6ba377d9a61309f26fdf739b533d0225f6b197",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/015a3969e7655113fda4efdefe1a3ac95dd69f45/results/base.json"
+  },
+  "scale/base.jsonl": {
+    "sha256": "c6fd0266d71bc91f87528afba8ed91d0594a244780ec50d3b0757bd818fba476",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/015a3969e7655113fda4efdefe1a3ac95dd69f45/results/base.jsonl"
+  },
+  "scale/config.json": {
+    "sha256": "dd20565e78bd90f2a4318564bac5f66c1e2d75ea159450775fe313f0fc303b26",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/015a3969e7655113fda4efdefe1a3ac95dd69f45/results/config.json"
+  },
+  "scale/events.jsonl": {
+    "sha256": "070f1e516a282ad4927b1be538c321f48a3c63a6cf1cbfb078c135ed52d3bf99",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/015a3969e7655113fda4efdefe1a3ac95dd69f45/results/events.jsonl"
+  },
+  "scale/extension.json": {
+    "sha256": "52c2a8fe9ddf076e116f75933588e91bbfebf24345a1eaf2a4927478a640e8ad",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/015a3969e7655113fda4efdefe1a3ac95dd69f45/results/extension.json"
+  },
+  "scale/grpo.json": {
+    "sha256": "535ad492d6935446f4ba7248c75aa144f5cec21339311f6c0543b880787f51d6",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/015a3969e7655113fda4efdefe1a3ac95dd69f45/results/grpo.json"
+  },
+  "scale/grpo.jsonl": {
+    "sha256": "e56e5ec92659f3654e0b0640f35f26fa9b4f20d00a31458544ff7a44c734f4b3",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/015a3969e7655113fda4efdefe1a3ac95dd69f45/results/grpo.jsonl"
+  },
+  "scale/metadata.json": {
+    "sha256": "5e67ae8a123c39685718bf06f6d578cb22c3117d3f1f3cdc1ee6c134be4e34b6",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/015a3969e7655113fda4efdefe1a3ac95dd69f45/results/metadata.json"
+  },
+  "scale/paired-local.json": {
+    "sha256": "ca38464058808fd3fdb9281063c3ff066695eed1e72d6734d4ba6ae6e6cc97ec",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/015a3969e7655113fda4efdefe1a3ac95dd69f45/results/paired-local.json"
+  },
+  "scale/paired.json": {
+    "sha256": "e930a9667ef15c1c44cab5ffb8b9458867c22711cc9c3636502d96d6572d34ff",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/015a3969e7655113fda4efdefe1a3ac95dd69f45/results/paired.json"
+  },
+  "scale/ready.json": {
+    "sha256": "67799f7aae06a26bfee8099fd263b5e356e81b068b547f9e7b9509de11a1256e",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/015a3969e7655113fda4efdefe1a3ac95dd69f45/results/ready.json"
+  },
+  "scale/sft.json": {
+    "sha256": "8152f46573b9f791cd05af55acf5126a2facff2d46e77eb371252f94acf98862",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/015a3969e7655113fda4efdefe1a3ac95dd69f45/results/sft.json"
+  },
+  "scale/sft.jsonl": {
+    "sha256": "b624cd8a90639c719a9c092a3a86dc707318918a97c2ec649e8c245ec741bf79",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/015a3969e7655113fda4efdefe1a3ac95dd69f45/results/sft.jsonl"
+  },
+  "scale/splits.json": {
+    "sha256": "efc348351007ce4077ab55219a3d6a7c893f3e8c681482dba7612435906cf301",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/015a3969e7655113fda4efdefe1a3ac95dd69f45/results/splits.json"
+  },
+  "scale/validation_pilot.json": {
+    "sha256": "2a916eff9095e2763ec94f7eb39be2f9d7e560971e2a31edb4acc9224059dc8b",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/015a3969e7655113fda4efdefe1a3ac95dd69f45/results/validation_pilot.json"
+  },
+  "scale/validation_pilot.jsonl": {
+    "sha256": "adc7717c920a4e8c5e81642ccf648536406d5f01fcc2f564ed4a4809d540d3c3",
+    "url": "https://huggingface.co/sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo/resolve/015a3969e7655113fda4efdefe1a3ac95dd69f45/results/validation_pilot.jsonl"
+  }
+}

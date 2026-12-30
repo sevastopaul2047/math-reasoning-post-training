@@ -1,0 +1,80 @@
+{
+  "small-base": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "weights": {
+      "model.safetensors": {
+        "size": 988097824,
+        "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+      }
+    }
+  },
+  "small-sft": {
+    "repo": "sevastopaul2041/qwen2.5-0.5b-gsm8k-sft",
+    "revision": "d196df66a3ce5c934a102e03e7542aaa508bfce5",
+    "weights": {
+      "model.safetensors": {
+        "size": 1976163472,
+        "sha256": "f3d3d35d4af20bb5bf69a3c43b8d89735cb7457744ddc461f3dfa2a576bd8685"
+      }
+    }
+  },
+  "small-grpo": {
+    "repo": "sevastopaul2041/qwen2.5-0.5b-gsm8k-grpo",
+    "revision": "d80e12eabab344a60ab89ae1894d8f88b855495f",
+    "weights": {
+      "model.safetensors": {
+        "size": 1976163472,
+        "sha256": "c5402a5332caf7494ea733d8623efe2b9bbdaf89dd11f273d71f228b0da1b8d9"
+      }
+    }
+  },
+  "continued": {
+    "repo": "sevastopaul2041/qwen2.5-0.5b-gsm8k-continued-sft",
+    "revision": "3a25f5a8345b7fccc17e67185ad013233975cd76",
+    "weights": {
+      "model.safetensors": {
+        "size": 1976163472,
+        "sha256": "57cf9ad926e0a94a78117ab3ef6a2ac7b9a261506fa7a10249c92e0d85cd3053"
+      }
+    }
+  },
+  "large-base": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "weights": {
+      "model.safetensors": {
+        "size": 3087467144,
+        "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+      }
+    }
+  },
+  "large-sft": {
+    "repo": "sevastopaul2041/qwen2.5-1.5b-gsm8k-sft",
+    "revision": "93276eaa8c593ef6c14703410febe7fc91d7cd89",
+    "weights": {
+      "model-00001-of-00002.safetensors": {
+        "size": 4996670464,
+        "sha256": "36696d99840e4805e0aef07b7162c2a259f4191d3a61689fc38fbf047d2f5373"
+      },
+      "model-00002-of-00002.safetensors": {
+        "size": 1178224960,
+        "sha256": "b233765d1f1f951520bbacf56d5ea64647e8a996c4492e78232f910793a902ad"
+      }
+    }
+  },
+  "large-grpo": {
+    "repo": "sevastopaul2041/qwen2.5-1.5b-gsm8k-grpo",
+    "revision": "d988d0655bbf935e8b685df517d38db414fdace4",
+    "weights": {
+      "model-00001-of-00002.safetensors": {
+        "size": 4996670464,
+        "sha256": "51c18c3c699b68e87e078575ef5512077b362feb6f65b45c52d67547d9a2f838"
+      },
+      "model-00002-of-00002.safetensors": {
+        "size": 1178224960,
+        "sha256": "12fbe2bdac5a6d9ec7b773ebf92beb4491c08eb03fd94169c6357c68ad8149f6"
+      }
+    }
+  }
+}

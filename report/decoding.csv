@@ -1,0 +1,9 @@
+state,use_model_defaults,do_sample,num_beams,max_new_tokens,repetition_penalty,eos_token_id,pad_token_id
+greedy/base,False,False,1,320,1.0,"[151645, 151643]",151643
+greedy/sft,False,False,1,320,1.0,"[151645, 151643]",151643
+greedy/grpo,False,False,1,320,1.0,"[151645, 151643]",151643
+control/step200,False,False,1,320,1.0,"[151645, 151643]",151643
+control/time,False,False,1,320,1.0,"[151645, 151643]",151643
+scale/base,False,False,1,320,1.0,"[151645, 151643]",151643
+scale/sft,False,False,1,320,1.0,"[151645, 151643]",151643
+scale/grpo,False,False,1,320,1.0,"[151645, 151643]",151643
