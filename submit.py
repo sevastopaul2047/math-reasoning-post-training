@@ -11,6 +11,8 @@ from pathlib import Path
 
 from huggingface_hub import HfApi, Volume, get_token
 
+from retry_guard import FAILED_JOBS, safe_startup_paths
+
 OWNER = "sevastopaul2041"
 PROJECT = "math-reasoning-post-training"
 BUCKET = f"{OWNER}/{PROJECT}"
@@ -31,7 +33,7 @@ unset SOURCE
 echo "commit=$COMMIT internal_end=$END"
 exec timeout --kill-after=30s "$limit" bash -ec '
 python -m pip install --disable-pip-version-check -q -r requirements.txt
-python -m unittest -v test_verifier test_extension
+python -m unittest -v test_verifier test_extension test_worker_prepared
 exec python -u extension.py'
 """
 
@@ -48,6 +50,7 @@ def require(ok, what):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--launch", action="store_true")
+    parser.add_argument("--retry-failed-startup", action="store_true", help="Explicit one-time retry of the three known startup-only failures")
     args = parser.parse_args()
     sha = git("rev-parse", "HEAD").decode().strip()
     remote = f"https://github.com/sevastopaul2047/{PROJECT}"
@@ -65,34 +68,52 @@ def main():
     roots = {
         item.path.strip("/") for item in h.list_bucket_tree(BUCKET, recursive=False)
     }
-    require(
-        "results" in roots and not roots.intersection(limits), "unused destinations"
-    )
-    for model in ["0.5b-gsm8k-continued-sft", "1.5b-gsm8k-sft", "1.5b-gsm8k-grpo"]:
+    require("results" in roots, "original results")
+    retry = args.retry_failed_startup
+    if retry:
         require(
-            set(h.list_repo_files(f"{OWNER}/qwen2.5-{model}")) <= {".gitattributes"},
-            "empty destination",
+            set(limits) == set(FAILED_JOBS)
+            and safe_startup_paths(item.path for item in h.list_bucket_tree(BUCKET, recursive=True)),
+            "only verified startup failure artifacts allowed",
         )
+    else:
+        require(not roots.intersection(limits), "unused destinations")
+    for model in ["0.5b-gsm8k-continued-sft", "1.5b-gsm8k-sft", "1.5b-gsm8k-grpo"]:
+        allowed = {".gitattributes"}
+        if retry and model != "1.5b-gsm8k-sft":
+            allowed.add("results/events.jsonl")
+        files = set(h.list_repo_files(f"{OWNER}/qwen2.5-{model}"))
+        require(files <= allowed, "no trained destination weights or successful outputs")
+        if retry and model != "1.5b-gsm8k-sft":
+            require("results/events.jsonl" in files, "expected startup log")
     for stage in ("sft", "grpo"):
         r = f"{OWNER}/qwen2.5-0.5b-gsm8k-{stage}"
         require(
             h.file_exists(r, "model.safetensors", revision=config["original_" + stage]),
             stage,
         )
-        require(
-            not any(x.startswith("results-greedy/") for x in h.list_repo_files(r)),
-            "prior evaluation",
-        )
+        corrected = {x for x in h.list_repo_files(r) if x.startswith("results-greedy/")}
+        expected = {"results-greedy/events.jsonl"} if retry and stage == "grpo" else set()
+        require(corrected == expected, "no prior corrected predictions")
     require(
         h.inspect_job(job_id=config["original_job"]).status.stage == "COMPLETED",
         "original",
     )
+    labels = {"math-" + k.replace(".", "-"): k for k in limits}
+    if retry:
+        for failed_id in FAILED_JOBS.values():
+            require(h.inspect_job(job_id=failed_id).status.stage == "ERROR", "verified failed job")
     for j in h.list_jobs():
         require(
-            j.labels.get("name") not in {"math-" + k.replace(".", "-") for k in limits}
-            and j.status.stage in ["COMPLETED", "CANCELED", "ERROR", "DELETED"],
-            "prior or concurrent job",
+            j.status.stage in ["COMPLETED", "CANCELED", "ERROR", "DELETED"],
+            "concurrent job",
         )
+        label = (j.labels or {}).get("name")
+        if label in labels:
+            require(
+                retry and j.id == FAILED_JOBS[labels[label]] and j.status.stage == "ERROR",
+                "unexpected prior worker; second retry prohibited",
+            )
     gpu = next(g for g in h.list_jobs_hardware() if g.name == "a100-large")
     require(
         gpu.unit_label == "minute"
@@ -160,6 +181,7 @@ def main():
             ],
             env=dict(
                 WORKER=kind,
+                RETRY_FAILED_JOB=FAILED_JOBS[kind] if retry else "",
                 OMP_NUM_THREADS="4",
                 OPENBLAS_NUM_THREADS="2",
                 SOURCE=base64.b64encode(source).decode(),
