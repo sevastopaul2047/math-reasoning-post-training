@@ -1,0 +1,10 @@
+{
+  "base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "dataset": "openai/gsm8k", "dataset_revision": "740312add88f781978c0658806c59bc2815b9866",
+  "configuration": "main", "seed": 42, "validation": 256, "test": 500,
+  "instruction": "Show your worked calculations. End with exactly one line in the format #### <answer>, using only a number after ####.",
+  "evaluation": {"batch": 32, "max_new_tokens": 320, "do_sample": false, "num_beams": 1},
+  "sft": {"lr": 0.00001, "micro": 4, "batch": 32, "max_length": 1024},
+  "grpo": {"per_device_train_batch_size": 16, "num_generations": 4, "temperature": 0.9, "max_completion_length": 320, "max_prompt_length": 768, "learning_rate": 0.000001, "beta": 0.0, "max_steps": 200, "lr_scheduler_type": "constant", "gradient_checkpointing": false, "optim": "adamw_torch", "loss_type": "grpo"}
+}
