@@ -12,10 +12,11 @@ from pathlib import Path
 import torch
 from datasets import Dataset
 from huggingface_hub import HfApi
-from transformers import AutoModelForCausalLM, TrainerCallback
+from transformers import AutoModelForCausalLM, AutoTokenizer, TrainerCallback, set_seed
 from trl import GRPOConfig, GRPOTrainer
 
 from evaluate import evaluate
+from prepare import encode, prepare
 from verifier import score
 
 C = json.loads(Path("config.json").read_text())
