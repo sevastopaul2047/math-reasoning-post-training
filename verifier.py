@@ -44,3 +44,26 @@ def parse(text, relaxed=False):
 def score(text, target):
     value = parse(text)
     return float(value is not None and value == Fraction(target))
+
+
+def supplementary(text):
+    """Post-hoc relaxed+box metric only. Not a training reward."""
+    original = parse(text, True)
+    if original is not None:
+        return original
+    if text.count(r"\boxed") != 1:
+        return None
+    match = re.search(
+        r"\\boxed\s*\{\s*(" + NUMBER + r")\s*\}\s*(?:\\[)\]]|\${1,2})?\s*[.!]?\s*\Z",
+        text,
+    )
+    if not match:
+        return None
+    prefix = text[: match.start()].rstrip()
+    if re.search(r"\b(?:or|and)\s*(?:\\\(|\$)?$", prefix, re.I):
+        return None
+    value = numeric(match[1])
+    markers = [numeric(line.strip()) for line in re.findall(r"####([^\n]*)", text)]
+    if any(n != value for n in markers):
+        return None
+    return value

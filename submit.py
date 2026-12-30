@@ -4,8 +4,10 @@ import argparse
 import base64
 import datetime
 import hashlib
+import json
 import subprocess
 import time
+from pathlib import Path
 
 from huggingface_hub import HfApi, Volume, get_token
 
@@ -18,10 +20,10 @@ QUEUE = 600
 BOOT = """set -euo pipefail
 mkdir -p /tmp/math-run; cd /tmp/math-run
 now=$(date +%s)
-export END=$((now+RUN_SECONDS-600))
+export END=$((now+RUN_SECONDS-300))
 if (( END > HARD_STOP-300 )); then END=$((HARD_STOP-300)); fi
 limit=$((END+180-now))
-(( limit > 1500 )) || exit 70
+(( limit > 600 )) || exit 70
 printf '%s' "$SOURCE" | base64 -d > source.tgz
 echo "$DIGEST  source.tgz" | sha256sum -c -
 tar -xzf source.tgz
@@ -29,8 +31,8 @@ unset SOURCE
 echo "commit=$COMMIT internal_end=$END"
 exec timeout --kill-after=30s "$limit" bash -ec '
 python -m pip install --disable-pip-version-check -q -r requirements.txt
-python -m unittest -v test_verifier
-exec python -u train.py'
+python -m unittest -v test_verifier test_extension
+exec python -u extension.py'
 """
 
 
@@ -57,19 +59,37 @@ def main():
     source = git("archive", "--format=tar.gz", sha)
     h = HfApi()
     require(h.whoami()["name"] == OWNER and get_token(), "account")
+    config = json.loads(Path("extension.json").read_text())
+    limits = config["minutes"]
+    require(h.bucket_info(BUCKET).private, "private bucket")
+    roots = {
+        item.path.strip("/") for item in h.list_bucket_tree(BUCKET, recursive=False)
+    }
     require(
-        h.bucket_info(BUCKET).private and not h.bucket_info(BUCKET).total_files,
-        "fresh private bucket",
+        "results" in roots and not roots.intersection(limits), "unused destinations"
     )
-    for suffix in ["sft", "grpo"]:
+    for model in ["0.5b-gsm8k-continued-sft", "1.5b-gsm8k-sft", "1.5b-gsm8k-grpo"]:
         require(
-            set(h.list_repo_files(f"{OWNER}/qwen2.5-0.5b-gsm8k-{suffix}"))
-            <= {".gitattributes"},
-            "empty target",
+            set(h.list_repo_files(f"{OWNER}/qwen2.5-{model}")) <= {".gitattributes"},
+            "empty destination",
         )
+    for stage in ("sft", "grpo"):
+        r = f"{OWNER}/qwen2.5-0.5b-gsm8k-{stage}"
+        require(
+            h.file_exists(r, "model.safetensors", revision=config["original_" + stage]),
+            stage,
+        )
+        require(
+            not any(x.startswith("results-greedy/") for x in h.list_repo_files(r)),
+            "prior evaluation",
+        )
+    require(
+        h.inspect_job(job_id=config["original_job"]).status.stage == "COMPLETED",
+        "original",
+    )
     for j in h.list_jobs():
         require(
-            j.labels.get("name") != PROJECT
+            j.labels.get("name") not in {"math-" + k.replace(".", "-") for k in limits}
             and j.status.stage in ["COMPLETED", "CANCELED", "ERROR", "DELETED"],
             "prior or concurrent job",
         )
@@ -90,30 +110,41 @@ def main():
         and b.expires_at.timestamp() >= DEADLINE + 1800
     )
     purchased = sum(b.balance_usd for b in credits.balances if b.type == "purchased")
-    seconds = min(18000, (DEADLINE - int(time.time()) - QUEUE - 900) // 60 * 60)
-    cost = (seconds // 60 + 2) * gpu.unit_cost_micro_usd / 1e6
+    available = int((DEADLINE - time.time() - QUEUE - 900) // 60)
+    limits = {k: min(v, available) for k, v in limits.items()}
+    cost = (sum(limits.values()) + 3 * len(limits)) * gpu.unit_cost_micro_usd / 1e6
+    prior = 18.074978 - grant
     require(
-        seconds >= 3600 and cost <= min(17, grant - 1) and purchased == 5,
+        available >= 90
+        and 0 <= prior
+        and prior + cost < 17
+        and cost <= min(11.25, grant - 1)
+        and purchased == 5,
         "time or funding",
     )
     print(
         dict(
             sha=sha,
-            timeout=seconds,
+            minutes=limits,
             queue=QUEUE,
-            cost_with_two_extra_minutes=cost,
+            cost_with_three_extra_minutes_each=cost,
             grant=grant,
             purchased=purchased,
+            prior=prior,
             source_bytes=len(source),
         ),
         flush=True,
     )
-    if args.launch:
+    if not args.launch:
+        return
+    # Submission is asynchronous. No wait between job requests and no retry loop.
+    for kind in reversed(limits):
+        seconds = limits[kind] * 60
         job = h.run_job(
             image=IMAGE,
             command=["bash", "-c", BOOT],
             namespace=OWNER,
-            name=PROJECT,
+            name="math-" + kind.replace(".", "-"),
             flavor=gpu.name,
             timeout=seconds,
             scheduling_timeout=QUEUE,
@@ -128,6 +159,9 @@ def main():
                 )
             ],
             env=dict(
+                WORKER=kind,
+                OMP_NUM_THREADS="4",
+                OPENBLAS_NUM_THREADS="2",
                 SOURCE=base64.b64encode(source).decode(),
                 DIGEST=hashlib.sha256(source).hexdigest(),
                 IMAGE=IMAGE,
@@ -140,7 +174,7 @@ def main():
                 PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True",
             ),
         )
-        print(job.id, job.url, job.status.stage, flush=True)
+        print(kind, job.id, job.url, job.status.stage, flush=True)
 
 
 if __name__ == "__main__":

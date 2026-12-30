@@ -4,10 +4,7 @@ import gc
 import json
 import os
 import shutil
-import signal
 import statistics
-import subprocess
-import sys
 import time
 import traceback
 from pathlib import Path
@@ -15,11 +12,10 @@ from pathlib import Path
 import torch
 from datasets import Dataset
 from huggingface_hub import HfApi
-from transformers import AutoModelForCausalLM, AutoTokenizer, TrainerCallback, set_seed
+from transformers import AutoModelForCausalLM, TrainerCallback
 from trl import GRPOConfig, GRPOTrainer
 
 from evaluate import evaluate
-from prepare import encode, prepare
 from verifier import score
 
 C = json.loads(Path("config.json").read_text())
@@ -32,8 +28,13 @@ API = HfApi()
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 
+RESULT_PATH = "results"
+BUCKET_RESULTS = "results"
+SIZE = "0.5b"
+
+
 def repo(stage):
-    return f"{OWNER}/qwen2.5-0.5b-gsm8k-{stage}"
+    return f"{OWNER}/qwen2.5-{SIZE}-gsm8k-{stage}"
 
 
 def left():
@@ -69,14 +70,14 @@ def copy_files(src, dest):
 
 def sync(public=None):
     try:
-        copy_files(OUT, BUCKET / "results")
+        copy_files(OUT, BUCKET / BUCKET_RESULTS)
     except Exception as e:
         log("bucket_sync_error", kind=type(e).__name__)
     if public:
         API.upload_folder(
             repo_id=repo(public),
             folder_path=str(OUT),
-            path_in_repo="results",
+            path_in_repo=RESULT_PATH,
             commit_message="Publish experiment records",
         )
 
@@ -86,7 +87,10 @@ def save(model, tok, path):
     path.mkdir(exist_ok=True, parents=True)
     model.save_pretrained(path, safe_serialization=True)
     tok.save_pretrained(path)
-    assert (path / "model.safetensors").stat().st_size > 0
+    assert any(path.glob("*.safetensors"))
+    assert (path / "model.safetensors").exists() or (
+        path / "model.safetensors.index.json"
+    ).exists()
     return path
 
 
@@ -127,7 +131,8 @@ Use the tokenizer chat template with this user instruction followed by the quest
             folder_path=str(path),
             commit_message=f"{stage} step {steps}",
         )
-        assert API.file_exists(repo(stage), "model.safetensors", revision=info.oid)
+        for weight in path.glob("*.safetensors*"):
+            assert API.file_exists(repo(stage), weight.name, revision=info.oid)
     except Exception:
         copy_files(path, BUCKET / "recovery" / stage)
         raise
@@ -346,6 +351,16 @@ def grpo(model, tok, rows, reserve):
         train_dataset=data,
         callbacks=[guard],
     )
+    actual, _ = model._prepare_generation_config(trainer.generation_config)
+    log("rollout_config", settings=actual.to_dict())
+    if SIZE == "1.5b":
+        assert (
+            actual.do_sample
+            and actual.temperature == 0.9
+            and actual.top_p == 0.8
+            and actual.repetition_penalty == 1.1
+            and actual.top_k in (None, 0)
+        )
     before = probe(model)
     log("grpo_start", reserve=reserve)
     failure = None
@@ -371,91 +386,7 @@ def grpo(model, tok, rows, reserve):
     return failure
 
 
-def main():
-    assert DEVICE == "cuda" and torch.cuda.is_bf16_supported() and BUCKET.is_dir()
-    set_seed(C["seed"])
-    dump("config.json", C)
-    dump(
-        "metadata.json",
-        dict(
-            commit=os.environ["COMMIT"],
-            image=os.environ["IMAGE"],
-            end=END,
-            gpu=torch.cuda.get_device_name(),
-            torch=torch.__version__,
-            packages=subprocess.check_output(
-                [sys.executable, "-m", "pip", "list", "--format=json"], text=True
-            ).strip(),
-        ),
-    )
-    log("prepare")
-    copy_files(OUT, BUCKET / "results")
-    tok = AutoTokenizer.from_pretrained(C["base"], revision=C["revision"])
-    manifest, rows = prepare(C, tok)
-    train = [encode(r, tok) for r in rows["train"]]
-    val = [encode(r, tok) for r in rows["validation"]]
-    for x, y in train + val:
-        k = y.index(next(t for t in y if t != -100))
-        assert (
-            0 < k < len(x) <= C["sft"]["max_length"]
-            and y[:k] == [-100] * k
-            and y[k:] == x[k:]
-        )
-    log("smoke")
-    model = load(C["base"], revision=C["revision"])
-    step_s = smoke(model, train, tok)
-    del model
-    gc.collect()
-    torch.cuda.empty_cache()
-    set_seed(C["seed"])
-    model = load(C["base"], revision=C["revision"])
-    b = C["evaluation"]["batch"]
-    seconds = run_eval("validation_pilot", model, tok, rows["validation"][:b])
-    per_batch = seconds * 1.6
-    n = min(C["test"], max(0, int((left() - 1200) * 0.4 / (3 * per_batch))) * b)
-    if not n:
-        raise TimeoutError("Pilot too slow")
-    rows["test"] = rows["test"][:n]
-    manifest["test"] = manifest["test"][:n]
-    dump("splits.json", manifest)
-    sync()
-    estimate = per_batch * ((n + b - 1) // b)
-    base = run_eval("base", model, tok, rows["test"])
-    estimate = max(estimate, base * 1.5)
-    sft(model, tok, train, val, (left() - 2 * estimate - 800) * 0.5, step_s)
-    del model
-    gc.collect()
-    torch.cuda.empty_cache()
-    model = load("sft")
-    sft_secs = run_eval("sft", model, tok, rows["test"])
-    sync("sft")
-    reserve = max(estimate, 1.6 * sft_secs) + 480
-    if left() < reserve + 90:
-        raise TimeoutError("No rollout budget")
-    failure = grpo(model, tok, rows["train"], reserve)
-    del model
-    gc.collect()
-    torch.cuda.empty_cache()
-    if left() > 120:
-        run_eval("grpo", load("grpo"), tok, rows["test"])
-    else:
-        raise TimeoutError("Insufficient evaluation budget")
-    if failure:
-        raise RuntimeError("Partial GRPO: " + failure)
-    log("finished")
-
-
 if __name__ == "__main__":
-
-    def stop(*_):
-        raise TimeoutError("Termination signal")
-
-    signal.signal(signal.SIGTERM, stop)
-    try:
-        main()
-    except BaseException as e:
-        log("failed", kind=type(e).__name__)
-        raise
-    finally:
-        sync()
-        sync("grpo" if Path("grpo/model.safetensors").exists() else "sft")
+    raise SystemExit(
+        "Library only. The original training run is archived. Use submit.py for new workers."
+    )

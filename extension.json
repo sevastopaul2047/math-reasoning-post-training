@@ -1,0 +1,14 @@
+{
+  "original_job": "6b34e39362d8b2d468cf1a87",
+  "original_commit": "38a74770b18b6b87056e65a71c3eb0b913c55141",
+  "original_results_revision": "ce2e992622921d8916120bddbdd59469bb87c7d9",
+  "split_sha256": "efc348351007ce4077ab55219a3d6a7c893f3e8c681482dba7612435906cf301",
+  "original_sft": "d196df66a3ce5c934a102e03e7542aaa508bfce5",
+  "original_grpo": "d80e12eabab344a60ab89ae1894d8f88b855495f",
+  "control": {"training_seconds":1794, "step_match":200, "reshuffle_seed":43},
+  "scale": {"base":"Qwen/Qwen2.5-1.5B-Instruct", "revision":"989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+            "grpo":{"top_p":0.8, "top_k":null, "repetition_penalty":1.1, "per_device_train_batch_size":4, "gradient_accumulation_steps":4}},
+  "minutes": {"results-greedy":27,"continued-sft":55,"scale-1.5b":175},
+  "decoding":{"use_model_defaults":false,"do_sample":false,"num_beams":1},
+  "bootstrap":{"seed":42,"replicates":10000}
+}

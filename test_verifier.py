@@ -30,3 +30,23 @@ class Tests(unittest.TestCase):
     def test_relaxed(self):
         self.assertEqual(parse("Answer: $12.", True), 12)
         self.assertIsNone(parse("#### 10 or 12", True))
+
+
+class BoxTests(unittest.TestCase):
+    def test_posthoc(self):
+        from verifier import supplementary
+
+        for x in [r"Therefore \(\boxed{12}\).", r"\[ \boxed{12.0} \]", r"\boxed{24/2}"]:
+            self.assertEqual(supplementary(x), 12)
+            self.assertIsNone(parse(x, True))
+            self.assertEqual(score(x, "12"), 0)
+        for x in [
+            r"\boxed{12} or \boxed{3}",
+            r"\boxed{3} cookies",
+            r"\boxed{3+9}",
+            r"12 or \boxed{3}",
+            r"\boxed{1/0}",
+            r"\boxed{12,3}",
+        ]:
+            self.assertIsNone(supplementary(x))
+        self.assertEqual(supplementary("#### 12"), 12)

@@ -28,6 +28,9 @@ def check():
     c["sft"].update(micro=1, batch=2, lr=0.001)
     c["grpo"].update(
         max_steps=2,
+        gradient_accumulation_steps=2,
+        top_p=0.8,
+        repetition_penalty=1.1,
         per_device_train_batch_size=4,
         max_completion_length=5,
         learning_rate=0.001,
@@ -49,8 +52,12 @@ def check():
     t.smoke(model, sample, tok)
     t.sft(model, tok, sample, sample, 100, 1)
     model = t.load("sft")
+    model.generation_config.do_sample = True
+    model.generation_config.top_p = 0.8
+    model.generation_config.repetition_penalty = 1.1
     t.run_eval("sft", model, tok, rows["validation"][:2])
-    with patch.object(t, "score", side_effect=iter([1.0, 0.0, 0.0, 0.0] * 2)):
+    t.SIZE = "1.5b"
+    with patch.object(t, "score", side_effect=iter([1.0, 0.0, 0.0, 0.0] * 4)):
         assert t.grpo(model, tok, rows["train"][:8], 10) is None
     assert not t.torch.equal(t.probe(t.load("sft")), t.probe(t.load("grpo")))
 
