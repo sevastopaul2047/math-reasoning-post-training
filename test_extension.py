@@ -1,8 +1,10 @@
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
 from compare import paired
+from retry_guard import FAILED_JOBS, archive_failed_event, event_path, safe_startup_paths
 from verifier import supplementary
 
 
@@ -38,3 +40,24 @@ class Checks(unittest.TestCase):
             c["decoding"], dict(use_model_defaults=False, do_sample=False, num_beams=1)
         )
         self.assertLess((sum(c["minutes"].values()) + 9) * 0.041667, 11.25)
+
+
+    def test_startup_retry_guard(self):
+        known = [str(event_path(k)) for k in FAILED_JOBS]
+        self.assertTrue(safe_startup_paths(known + ["results/base.jsonl"]))
+        self.assertFalse(safe_startup_paths(known + ["scale-1.5b/checkpoints/model.safetensors"]))
+        self.assertFalse(safe_startup_paths(known[:-1]))
+        with tempfile.TemporaryDirectory() as root:
+            kind = "continued-sft"
+            path = Path(root) / event_path(kind)
+            path.parent.mkdir(parents=True)
+            raw = b'{"event":"failed","reason":"AttributeError"}\\n'.replace(b"\\n", b"\n")
+            path.write_bytes(raw)
+            archived = archive_failed_event(root, kind, FAILED_JOBS[kind])
+            self.assertEqual(archived.read_bytes(), raw)
+            self.assertEqual(path.read_bytes(), raw)
+            with self.assertRaises(ValueError):
+                archive_failed_event(root, kind, "not-this-job")
+            path.write_text('{"event":"complete"}')
+            with self.assertRaises(ValueError):
+                archive_failed_event(root, kind, FAILED_JOBS[kind])
