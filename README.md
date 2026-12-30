@@ -23,3 +23,11 @@ The final comparison should report GRPO minus both continued-SFT controls and th
 ## Execution
 
 Training: PyTorch 2.8.0 CUDA 12.8 image pinned by digest in `submit.py`; install `requirements.txt`. Run `python -m unittest` and `OMP_NUM_THREADS=3 python cpu_check.py` (tiny random Qwen with synthetic group rewards and mocked uploads). Submission uses a separate `huggingface_hub==2.8.0` environment. `python submit.py` checks account, budget, outputs and public main; `python submit.py --launch` submits three paid detached jobs once, with no automatic retries. The script is specific to the original account, grant and deadline. Inspect via `hf jobs inspect ID`, `hf jobs logs --tail 50 ID` or `hf jobs stats ID`.
+
+### Recovery of the first three extension jobs
+
+The first extension workers (corrected evaluation `6b34ef84d7c8c7969f52d565`, continued SFT `6b34ef8462d8b2d468cf295e`, and scale `6b34ef84d7c8c7969f52d563`) exited during worker preparation with `AttributeError: module 'train' has no attribute 'set_seed'`. The shared imports for `set_seed`, `AutoTokenizer`, `prepare` and `encode` had been removed. No model was loaded or trained by those jobs. Tests now cover all three worker preparation paths with mocked remote calls.
+
+One explicit retry is supported only for those three startup failures, only if the destination folders still contain their failure event logs and no trained weights or completed predictions. The worker archives the existing bucket event under `failed-startup/<failed-job-id>/` before writing fresh results. Existing public model repository history also retains the failure records.
+
+From a clean checkout of the updated public main branch, install the pinned training dependencies in the training environment and run `python -m unittest -v test_verifier test_extension test_worker_prepared`. Then in the separate, authenticated submission environment, run `python submit.py --retry-failed-startup` to verify the current budget, deadline and destinations without spending credits. Only after successful preflight and explicit authorization, run `python submit.py --retry-failed-startup --launch`. No automated retry loop is enabled.
