@@ -15,6 +15,7 @@ from huggingface_hub import hf_hub_download
 
 import train as t
 from compare import STAGES, paired, read_group, readme_section
+from retry_guard import archive_failed_event
 
 X = json.loads(Path("extension.json").read_text())
 A, B, C = STAGES
@@ -298,6 +299,10 @@ def collect(kind, ids):
 def main(kind):
     assert kind in STAGES and t.DEVICE == "cuda" and torch.cuda.is_bf16_supported()
     assert t.BUCKET.is_dir()
+    failed_job = os.environ.get("RETRY_FAILED_JOB")
+    if failed_job:
+        path = archive_failed_event(t.BUCKET, kind, failed_job)
+        print(f"Preserved startup failure at {path}", flush=True)
     t.BUCKET = t.BUCKET / kind
     if kind == A:
         t.RESULT_PATH = "results-greedy"
